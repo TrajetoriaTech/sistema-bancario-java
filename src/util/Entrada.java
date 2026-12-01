@@ -17,8 +17,14 @@ public final class Entrada {
 
     // Converte o texto digitado em valor. Aceita vírgula ou ponto (150,90 ou 150.90).
     // Texto que não é número: o próprio Java lança NumberFormatException.
+    // "Infinity" e "NaN" o Java aceita como double, mas não são valores de verdade:
+    // também viram NumberFormatException, para todas as telas tratarem igual.
     public static double converterValor(String texto) {
-        return Double.parseDouble(texto.trim().replace(",", "."));
+        double valor = Double.parseDouble(texto.trim().replace(",", "."));
+        if (!Double.isFinite(valor)) {
+            throw new NumberFormatException("Valor não é um número finito: " + texto);
+        }
+        return valor;
     }
 
     // Tira ponto, traço e espaço do CPF: "111.222.333-44" vira "11122233344"

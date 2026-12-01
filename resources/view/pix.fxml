@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de Pix (Felipe). Controller: PixController -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.PixController" styleClass="conteudo" spacing="20">
+
+    <!-- Só um dos dois RadioButtons pode ficar marcado -->
+    <fx:define>
+        <ToggleGroup fx:id="grupoTipoConta"/>
+    </fx:define>
+
+    <VBox spacing="4">
+        <Label text="Pix" styleClass="titulo-tela"/>
+        <Label text="Envie dinheiro na hora usando o CPF de quem vai receber."
+               styleClass="texto-secundario" wrapText="true"/>
+    </VBox>
+
+    <VBox styleClass="formulario" spacing="14" maxWidth="520">
+        <VBox spacing="6">
+            <Label text="Pagar com qual conta?" styleClass="rotulo-campo"/>
+            <ComboBox fx:id="comboOrigem" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="CPF de quem vai receber" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoCpf" promptText="000.000.000-00" maxWidth="260"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="O dinheiro cai em qual conta da pessoa?" styleClass="rotulo-campo"/>
+            <RadioButton fx:id="radioCorrente" text="Conta corrente"
+                         toggleGroup="$grupoTipoConta" selected="true"/>
+            <RadioButton fx:id="radioPoupanca" text="Poupança"
+                         toggleGroup="$grupoTipoConta"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Valor" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoValor" promptText="Ex.: 150,90" maxWidth="200"/>
+        </VBox>
+
+        <Label fx:id="rotuloMensagem" wrapText="true"/>
+
+        <HBox spacing="10">
+            <Button text="Enviar Pix" onAction="#enviarPix" defaultButton="true" styleClass="botao-principal"/>
+            <Button text="Limpar" onAction="#limpar" styleClass="botao-secundario"/>
+        </HBox>
+    </VBox>
+</VBox>

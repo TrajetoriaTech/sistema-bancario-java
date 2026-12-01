@@ -20,7 +20,7 @@
         <Label text="Entre com seu CPF ou o número da conta corrente." styleClass="texto-secundario" wrapText="true"/>
 
         <VBox spacing="6">
-            <Label text="CPF ou número da conta" styleClass="rotulo-campo"/>
+            <Label text="CPF ou número da conta corrente" styleClass="rotulo-campo"/>
             <TextField fx:id="campoIdentificador" promptText="000.000.000-00"/>
         </VBox>
 

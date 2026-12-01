@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de perfil (5 blocos dentro de um ScrollPane). Controller: PerfilController -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.PerfilController" fitToWidth="true">
+    <VBox styleClass="conteudo" spacing="20">
+
+        <Label text="Perfil" styleClass="titulo-tela"/>
+
+        <!-- Bloco 1: Meus dados -->
+        <VBox styleClass="formulario" spacing="10" maxWidth="520">
+            <Label text="Meus dados" styleClass="rotulo-campo"/>
+            <Label fx:id="rotuloNome" wrapText="true"/>
+            <Label fx:id="rotuloCpf" wrapText="true"/>
+            <Label fx:id="rotuloContas" wrapText="true"/>
+        </VBox>
+
+        <!-- Bloco 2: Alterar nome -->
+        <VBox styleClass="formulario" spacing="12" maxWidth="520">
+            <Label text="Alterar nome" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoNovoNome" promptText="Novo nome completo"/>
+            <Label fx:id="rotuloMensagemNome" wrapText="true"/>
+            <Button text="Salvar nome" onAction="#alterarNome" styleClass="botao-principal"/>
+        </VBox>
+
+        <!-- Bloco 3: Alterar senha -->
+        <VBox styleClass="formulario" spacing="12" maxWidth="520">
+            <Label text="Alterar senha" styleClass="rotulo-campo"/>
+            <VBox spacing="6">
+                <Label text="Senha atual" styleClass="rotulo-campo"/>
+                <PasswordField fx:id="campoSenhaAtual"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Nova senha" styleClass="rotulo-campo"/>
+                <PasswordField fx:id="campoNovaSenha"/>
+            </VBox>
+            <Label fx:id="rotuloMensagemSenha" wrapText="true"/>
+            <Button text="Alterar senha" onAction="#alterarSenha" styleClass="botao-principal"/>
+        </VBox>
+
+        <!-- Bloco 4: Conta poupança -->
+        <VBox styleClass="formulario" spacing="12" maxWidth="520">
+            <Label text="Conta poupança" styleClass="rotulo-campo"/>
+            <Label fx:id="rotuloPoupanca" styleClass="texto-secundario" wrapText="true"/>
+            <Label fx:id="rotuloMensagemPoupanca" wrapText="true"/>
+            <Button fx:id="botaoAbrirPoupanca" text="Abrir poupança" onAction="#abrirPoupanca"
+                    styleClass="botao-principal"/>
+        </VBox>
+
+        <!-- Bloco 5: Encerrar conta -->
+        <VBox styleClass="formulario" spacing="12" maxWidth="520">
+            <Label text="Encerrar conta" styleClass="rotulo-campo"/>
+            <Label text="Para encerrar, o saldo das contas deve estar zerado e não pode haver dívida ou investimento ativo."
+                   styleClass="texto-secundario" wrapText="true"/>
+            <Label fx:id="rotuloMensagemEncerrar" wrapText="true"/>
+            <Button text="Encerrar conta" onAction="#encerrarConta" styleClass="botao-secundario"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

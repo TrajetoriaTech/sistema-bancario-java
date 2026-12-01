@@ -28,7 +28,7 @@ public class LoginController {
 
         // Validação de entrada: com if, sem exceção
         if (identificador.isEmpty() || senha.isEmpty()) {
-            Mensagem.erro(rotuloMensagem, "Preencha o CPF (ou número da conta) e a senha.");
+            Mensagem.erro(rotuloMensagem, "Preencha o CPF (ou número da conta corrente) e a senha.");
             return;
         }
 
@@ -37,7 +37,7 @@ public class LoginController {
             Sessao.entrar(cliente);
             Navegador.trocarJanela(Tela.PRINCIPAL);
         } catch (ContaNaoEncontradaException e) {
-            Mensagem.erro(rotuloMensagem, "Não encontramos esse CPF ou número de conta.");
+            Mensagem.erro(rotuloMensagem, "Não encontramos esse CPF ou número de conta corrente.");
         } catch (LoginInvalidoException e) {
             Mensagem.erro(rotuloMensagem, "Senha incorreta.");
             campoSenha.clear();

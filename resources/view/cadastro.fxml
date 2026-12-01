@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de cadastro (janela inteira, igual ao login). Controller: CadastroController -->
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.CadastroController" styleClass="fundo-login">
+    <VBox styleClass="cartao-login" spacing="14" maxWidth="380" maxHeight="-Infinity">
+        <padding><Insets top="32" right="32" bottom="28" left="32"/></padding>
+
+        <Label text="Criar conta" styleClass="marca"/>
+
+        <VBox spacing="6">
+            <Label text="Nome completo" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoNome"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="CPF" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoCpf" promptText="000.000.000-00"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Senha" styleClass="rotulo-campo"/>
+            <PasswordField fx:id="campoSenha"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Confirme a senha" styleClass="rotulo-campo"/>
+            <PasswordField fx:id="campoConfirmarSenha" onAction="#criarConta"/>
+        </VBox>
+
+        <CheckBox fx:id="checkPoupanca" text="Abrir conta poupança também"/>
+
+        <Label fx:id="rotuloMensagem" wrapText="true"/>
+
+        <Button text="Criar conta" onAction="#criarConta" defaultButton="true"
+                styleClass="botao-principal" maxWidth="Infinity"/>
+
+        <HBox alignment="CENTER">
+            <Hyperlink text="Já tenho conta: entrar" onAction="#voltarAoLogin"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -201,3 +201,53 @@
     -fx-background-color: -cor-cartao;
     -fx-border-color: -cor-borda;
 }
+
+/* Lista de notificações */
+.list-view {
+    -fx-background-color: -cor-cartao;
+    -fx-border-color: -cor-borda;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 4;
+}
+
+.list-view:focused {
+    -fx-border-color: -cor-principal;
+}
+
+/* Cabeçalho das colunas do extrato */
+.table-view .column-header {
+    -fx-background-color: -cor-cartao;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 6;
+}
+
+/* Controles de escolha usados nos formulários */
+.radio-button, .check-box {
+    -fx-text-fill: -cor-texto;
+    -fx-cursor: hand;
+}
+
+.radio-button .radio, .check-box .box {
+    -fx-background-color: -cor-cartao;
+    -fx-border-color: -cor-borda;
+}
+
+.radio-button .radio {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.check-box .box {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.radio-button:selected .dot, .check-box:selected .mark {
+    -fx-background-color: -cor-principal;
+}
+
+.radio-button:focused .radio, .check-box:focused .box {
+    -fx-border-color: -cor-principal;
+}

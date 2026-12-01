@@ -41,6 +41,13 @@ public class PrincipalController {
 
         for (Tela tela : telas) {
             Button botao = new Button(tela.getTitulo());
+                if (tela == Tela.NOTIFICACOES) {
+                int quantidade = Sessao.getCliente().getNotificacoes().size();
+
+                if (quantidade > 0) {
+                    botao.setText(tela.getTitulo() + " (" + quantidade + ")");
+                }
+            }
             botao.getStyleClass().add("item-menu");
             botao.setMaxWidth(Double.MAX_VALUE);
             botao.setOnAction(evento -> abrir(tela, botao));

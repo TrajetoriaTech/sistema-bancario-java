@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TransferenciaController" styleClass="conteudo" spacing="20">
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoDestino"/>
+    </fx:define>
+
+    <VBox spacing="4">
+        <Label text="Transferir" styleClass="titulo-tela"/>
+    </VBox>
+
+    <VBox styleClass="formulario" spacing="14" maxWidth="520">
+        <VBox spacing="6">
+            <Label text="Conta de origem" styleClass="rotulo-campo"/>
+            <ComboBox fx:id="comboOrigem" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Para onde?" styleClass="rotulo-campo"/>
+            <RadioButton fx:id="radioMinhaConta" text="Minha outra conta"
+                         toggleGroup="$grupoDestino" onAction="#atualizarDestino"/>
+            <RadioButton fx:id="radioOutraPessoa" text="Conta corrente de outra pessoa"
+                         toggleGroup="$grupoDestino" selected="true" onAction="#atualizarDestino"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Número da conta de destino" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoNumeroDestino" promptText="Ex.: 1002" maxWidth="200"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Valor" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoValor" promptText="Ex.: 150,90" maxWidth="200"/>
+        </VBox>
+
+        <Label fx:id="rotuloMensagem" wrapText="true"/>
+
+        <HBox spacing="10">
+            <Button text="Transferir" onAction="#transferir" defaultButton="true" styleClass="botao-principal"/>
+            <Button text="Limpar" onAction="#limpar" styleClass="botao-secundario"/>
+        </HBox>
+    </VBox>
+</VBox>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de empréstimo (Felipe). Controller: EmprestimoController -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EmprestimoController" styleClass="conteudo" spacing="20">
+
+    <VBox spacing="4">
+        <Label text="Empréstimo" styleClass="titulo-tela"/>
+        <Label text="10% de juros no total, pago em 6, 12 ou 24 parcelas. Um empréstimo por vez."
+               styleClass="texto-secundario" wrapText="true"/>
+    </VBox>
+
+    <!-- Empréstimo ativo (ou o aviso de que não há nenhum) -->
+    <VBox styleClass="cartao" spacing="6" maxWidth="520">
+        <Label text="Seu empréstimo" styleClass="rotulo-cartao"/>
+        <Label fx:id="valorEmprestimo" styleClass="valor-cartao"/>
+        <Label fx:id="detalheEmprestimo" styleClass="texto-secundario" wrapText="true"/>
+    </VBox>
+
+    <VBox styleClass="formulario" spacing="14" maxWidth="520">
+        <Label text="Solicitar empréstimo" styleClass="rotulo-campo"/>
+        <VBox spacing="6">
+            <Label text="Valor" styleClass="rotulo-campo"/>
+            <TextField fx:id="campoValor" promptText="Ex.: 1000,00" maxWidth="200"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Prazo (meses)" styleClass="rotulo-campo"/>
+            <ComboBox fx:id="comboPrazo" maxWidth="200"/>
+        </VBox>
+
+        <Label fx:id="rotuloMensagem" wrapText="true"/>
+
+        <Button fx:id="botaoSolicitar" text="Solicitar" onAction="#solicitar"
+                defaultButton="true" styleClass="botao-principal"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tela de investimentos (Felipe). Controller: InvestimentosController
+     Fica dentro de um ScrollPane (como o Perfil) porque é mais alta que a janela. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.InvestimentosController" fitToWidth="true">
+<VBox styleClass="conteudo" spacing="20">
+
+    <VBox spacing="4">
+        <Label text="Investimentos" styleClass="titulo-tela"/>
+        <Label text="O investimento usa o saldo da conta corrente e rende 0,8% ao mês."
+               styleClass="texto-secundario" wrapText="true"/>
+    </VBox>
+
+    <!-- Resumo: os mesmos cartões do Início -->
+    <FlowPane hgap="16" vgap="16">
+        <VBox styleClass="cartao" spacing="6">
+            <Label text="Saldo em conta" styleClass="rotulo-cartao"/>
+            <Label fx:id="valorSaldo" styleClass="valor-cartao"/>
+        </VBox>
+        <VBox styleClass="cartao" spacing="6">
+            <Label text="Investido" styleClass="rotulo-cartao"/>
+            <Label fx:id="valorInvestido" styleClass="valor-cartao"/>
+        </VBox>
+        <VBox styleClass="cartao" spacing="6">
+            <Label text="Rendimento estimado" styleClass="rotulo-cartao"/>
+            <Label fx:id="valorRendimento" styleClass="valor-cartao"/>
+            <Label text="em 1 mês" styleClass="texto-secundario"/>
+        </VBox>
+    </FlowPane>
+
+    <!-- Investir e resgatar usam o mesmo campo de valor -->
+    <VBox styleClass="formulario" spacing="14" maxWidth="520">
+        <Label text="Investir ou resgatar" styleClass="rotulo-campo"/>
+        <TextField fx:id="campoValor" promptText="Ex.: 150,90" maxWidth="200"/>
+        <Label fx:id="rotuloMensagem" wrapText="true"/>
+        <HBox spacing="10">
+            <Button text="Investir" onAction="#investir" defaultButton="true" styleClass="botao-principal"/>
+            <Button text="Resgatar" onAction="#resgatar" styleClass="botao-secundario"/>
+        </HBox>
+    </VBox>
+
+    <!-- Rendimento da poupança: o sistema não simula a passagem do tempo -->
+    <VBox styleClass="formulario" spacing="14" maxWidth="520">
+        <Label text="Rendimento da poupança" styleClass="rotulo-campo"/>
+        <Label text="O sistema não simula a passagem do tempo: o botão aplica o rendimento de um mês."
+               styleClass="texto-secundario" wrapText="true"/>
+        <Label fx:id="rotuloPoupanca" wrapText="true"/>
+        <Label fx:id="rotuloMensagemPoupanca" wrapText="true"/>
+        <Button fx:id="botaoRenderJuros" text="Render juros do mês" onAction="#renderJuros"
+                styleClass="botao-secundario"/>
+    </VBox>
+</VBox>
+</ScrollPane>
